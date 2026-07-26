@@ -1,0 +1,14 @@
+# Movie Search App - Git Ignore
+
+# API key config - NEVER commit this!
+config.js
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editor files
+.vscode/
+.idea/
+*.swp
+*.swo

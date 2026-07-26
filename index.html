@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="CineSearch — Discover movies, TV shows, and series instantly with our powerful free movie search engine powered by OMDB."
+    />
+    <title>CineSearch — Discover Movies & TV Shows</title>
+
+    <!-- Bootstrap 5 CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+
+    <!-- Bootstrap Icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+    />
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- ===================== NAVBAR ===================== -->
+    <nav class="navbar navbar-expand-lg fixed-top" id="mainNavbar">
+      <div class="container">
+        <!-- Brand / Logo -->
+        <a class="navbar-brand d-flex align-items-center gap-2" href="#" id="navBrand">
+          <span class="brand-icon">
+            <i class="bi bi-film"></i>
+          </span>
+          <span class="brand-text">Cine<span class="brand-accent">Search</span></span>
+        </a>
+
+        <!-- Mobile Toggle -->
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarContent"
+          aria-controls="navbarContent"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <i class="bi bi-list text-white fs-4"></i>
+        </button>
+
+        <!-- Nav Links + Search -->
+        <div class="collapse navbar-collapse" id="navbarContent">
+          <ul class="navbar-nav ms-auto mb-2 mb-lg-0 me-3">
+            <li class="nav-item">
+              <a class="nav-link active" href="#" id="navHome">
+                <i class="bi bi-house-door me-1"></i>Home
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#searchSection" id="navSearch">
+                <i class="bi bi-search me-1"></i>Search
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#favorites" id="navFavorites">
+                <i class="bi bi-heart me-1"></i>Favorites
+              </a>
+            </li>
+          </ul>
+
+          <!-- Inline Navbar Search (desktop) -->
+          <form class="d-flex align-items-center navbar-search-form" id="navbarSearchForm" role="search">
+            <div class="input-group navbar-search-group">
+              <input
+                class="form-control navbar-search-input"
+                type="search"
+                placeholder="Quick search..."
+                aria-label="Quick search movies"
+                id="navbarSearchInput"
+              />
+              <button class="btn navbar-search-btn" type="submit" id="navbarSearchBtn" aria-label="Search">
+                <i class="bi bi-search"></i>
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </nav>
+
+    <!-- ===================== HERO SECTION ===================== -->
+    <header class="hero-section d-flex align-items-center justify-content-center text-center" id="heroSection">
+      <div class="hero-overlay"></div>
+      <div class="container position-relative z-1">
+        <div class="hero-badge mb-3">
+          <i class="bi bi-stars me-2"></i>Powered by OMDB
+        </div>
+        <h1 class="hero-title">
+          Find Your Next<br />
+          <span class="hero-title-accent">Favorite Movie</span>
+        </h1>
+        <p class="hero-subtitle mt-3 mb-5">
+          Search millions of movies, TV shows &amp; series — all in one place.
+        </p>
+
+        <!-- ===================== MAIN SEARCH BAR ===================== -->
+        <form class="search-form" id="mainSearchForm" role="search">
+          <div class="search-wrapper">
+            <div class="search-box-container">
+              <i class="bi bi-search search-icon"></i>
+              <input
+                type="search"
+                class="form-control search-input"
+                id="mainSearchInput"
+                placeholder="Search for a movie, TV show, or series..."
+                autocomplete="off"
+                aria-label="Search movies"
+              />
+              <div class="search-suggestions" id="searchSuggestions" role="listbox" aria-label="Search suggestions"></div>
+            </div>
+
+            <!-- Filter Dropdown -->
+            <div class="search-filter-group">
+              <select class="form-select search-filter-select" id="typeFilter" aria-label="Filter by type">
+                <option value="">All Types</option>
+                <option value="movie">Movies</option>
+                <option value="series">TV Series</option>
+                <option value="episode">Episodes</option>
+              </select>
+              <select class="form-select search-filter-select" id="yearFilter" aria-label="Filter by year">
+                <option value="">All Years</option>
+              </select>
+            </div>
+
+            <button type="submit" class="btn search-btn" id="searchBtn" aria-label="Search">
+              <i class="bi bi-search me-2"></i>Search
+            </button>
+          </div>
+        </form>
+
+        <!-- Quick Tags -->
+        <div class="hero-quick-tags mt-4" id="quickTagsContainer">
+          <span class="quick-tag-label">Popular:</span>
+          <button class="quick-tag" data-query="Avengers" type="button">Avengers</button>
+          <button class="quick-tag" data-query="Inception" type="button">Inception</button>
+          <button class="quick-tag" data-query="Batman" type="button">Batman</button>
+          <button class="quick-tag" data-query="Breaking Bad" type="button">Breaking Bad</button>
+          <button class="quick-tag" data-query="Interstellar" type="button">Interstellar</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- ===================== RESULTS SECTION ===================== -->
+    <main class="results-section py-5" id="searchSection">
+      <div class="container">
+
+        <!-- Section Header -->
+        <div class="section-header d-flex align-items-center justify-content-between mb-4" id="sectionHeader" style="display: none !important;">
+          <div>
+            <h2 class="section-title" id="resultsTitle">Search Results</h2>
+            <p class="section-subtitle" id="resultsSubtitle"></p>
+          </div>
+          <!-- Sort / View Toggle -->
+          <div class="d-flex align-items-center gap-3">
+            <select class="form-select sort-select" id="sortSelect" aria-label="Sort results">
+              <option value="default">Default Order</option>
+              <option value="year-desc">Newest First</option>
+              <option value="year-asc">Oldest First</option>
+              <option value="title-asc">Title A–Z</option>
+              <option value="title-desc">Title Z–A</option>
+            </select>
+            <div class="view-toggle btn-group" role="group" aria-label="View toggle">
+              <button type="button" class="btn view-btn active" id="gridViewBtn" aria-label="Grid view" title="Grid view">
+                <i class="bi bi-grid-3x3-gap-fill"></i>
+              </button>
+              <button type="button" class="btn view-btn" id="listViewBtn" aria-label="List view" title="List view">
+                <i class="bi bi-list-ul"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Loading Spinner -->
+        <div class="loading-container text-center py-5" id="loadingContainer" style="display: none;">
+          <div class="loading-spinner">
+            <div class="spinner-ring"></div>
+            <div class="spinner-ring"></div>
+            <div class="spinner-ring"></div>
+          </div>
+          <p class="loading-text mt-3">Searching the universe of cinema...</p>
+        </div>
+
+        <!-- Error Message -->
+        <div class="alert-container" id="alertContainer" style="display: none;">
+          <div class="custom-alert" id="customAlert" role="alert">
+            <i class="bi bi-exclamation-triangle-fill alert-icon"></i>
+            <span id="alertMessage"></span>
+          </div>
+        </div>
+
+        <!-- Results Grid -->
+        <div class="row g-4" id="resultsGrid" aria-live="polite" aria-label="Movie search results">
+          <!-- Cards injected by JS -->
+        </div>
+
+        <!-- No Results State -->
+        <div class="empty-state text-center py-5" id="emptyState" style="display: none;">
+          <div class="empty-state-icon">🎬</div>
+          <h3 class="empty-state-title">No results found</h3>
+          <p class="empty-state-subtitle">Try a different search term or adjust your filters.</p>
+        </div>
+
+        <!-- Welcome State -->
+        <div class="welcome-state text-center py-5" id="welcomeState">
+          <div class="welcome-icon">🍿</div>
+          <h3 class="welcome-title">Ready to Explore?</h3>
+          <p class="welcome-subtitle">Search for any movie, TV show, or series above and discover something amazing.</p>
+          <div class="featured-categories mt-4">
+            <button class="category-chip" data-query="Marvel" type="button"><i class="bi bi-shield-fill me-1"></i>Marvel</button>
+            <button class="category-chip" data-query="Disney" type="button"><i class="bi bi-magic me-1"></i>Disney</button>
+            <button class="category-chip" data-query="Thriller" type="button"><i class="bi bi-eye-fill me-1"></i>Thriller</button>
+            <button class="category-chip" data-query="Comedy" type="button"><i class="bi bi-emoji-laughing-fill me-1"></i>Comedy</button>
+            <button class="category-chip" data-query="Sci-Fi" type="button"><i class="bi bi-rocket-takeoff-fill me-1"></i>Sci-Fi</button>
+            <button class="category-chip" data-query="Horror" type="button"><i class="bi bi-moon-fill me-1"></i>Horror</button>
+          </div>
+        </div>
+
+        <!-- Pagination -->
+        <nav aria-label="Results pagination" class="mt-5" id="paginationContainer" style="display: none;">
+          <ul class="pagination justify-content-center" id="pagination">
+            <!-- Injected by JS -->
+          </ul>
+        </nav>
+
+      </div>
+    </main>
+
+    <!-- ===================== FAVORITES SECTION ===================== -->
+    <section class="favorites-section py-5" id="favorites">
+      <div class="container">
+        <div class="section-header d-flex align-items-center justify-content-between mb-4">
+          <div>
+            <h2 class="section-title">My Favorites</h2>
+            <p class="section-subtitle">Movies you've saved for later</p>
+          </div>
+          <button class="btn clear-favorites-btn" id="clearFavoritesBtn" style="display:none;">
+            <i class="bi bi-trash3 me-2"></i>Clear All
+          </button>
+        </div>
+        <div class="row g-4" id="favoritesGrid">
+          <div class="col-12 text-center py-5" id="favoritesEmptyState">
+            <div class="empty-state-icon">❤️</div>
+            <h5 class="mt-3" style="color: var(--text-muted);">No favorites yet</h5>
+            <p style="color: var(--text-muted); font-size: 0.9rem;">Click the heart icon on any movie to save it here.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== MOVIE DETAIL MODAL ===================== -->
+    <div class="modal fade" id="movieDetailModal" tabindex="-1" aria-labelledby="movieDetailModalLabel" aria-hidden="true">
+      <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-content movie-detail-modal">
+          <div class="modal-header movie-detail-header" id="modalHeader">
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body p-0" id="movieDetailBody">
+            <div class="text-center py-5">
+              <div class="loading-spinner">
+                <div class="spinner-ring"></div>
+                <div class="spinner-ring"></div>
+                <div class="spinner-ring"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===================== FOOTER ===================== -->
+    <footer class="site-footer" id="siteFooter">
+      <div class="footer-glow"></div>
+      <div class="container position-relative z-1">
+        <div class="row gy-4">
+
+          <!-- Brand Column -->
+          <div class="col-lg-4">
+            <div class="footer-brand d-flex align-items-center gap-2 mb-3">
+              <span class="brand-icon small">
+                <i class="bi bi-film"></i>
+              </span>
+              <span class="brand-text">Cine<span class="brand-accent">Search</span></span>
+            </div>
+            <p class="footer-desc">
+              Your ultimate destination for discovering movies and TV shows. Search, explore, and save your favorites — all for free.
+            </p>
+            <div class="footer-socials mt-3">
+              <a href="#" class="footer-social-link" aria-label="GitHub"><i class="bi bi-github"></i></a>
+              <a href="#" class="footer-social-link" aria-label="Twitter"><i class="bi bi-twitter-x"></i></a>
+              <a href="#" class="footer-social-link" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+            </div>
+          </div>
+
+          <!-- Quick Links -->
+          <div class="col-lg-2 col-md-4">
+            <h5 class="footer-heading">Quick Links</h5>
+            <ul class="footer-links">
+              <li><a href="#">Home</a></li>
+              <li><a href="#searchSection">Search</a></li>
+              <li><a href="#favorites">Favorites</a></li>
+            </ul>
+          </div>
+
+          <!-- Categories -->
+          <div class="col-lg-2 col-md-4">
+            <h5 class="footer-heading">Browse</h5>
+            <ul class="footer-links">
+              <li><a href="#" data-query="action" class="footer-category-link">Action</a></li>
+              <li><a href="#" data-query="comedy" class="footer-category-link">Comedy</a></li>
+              <li><a href="#" data-query="horror" class="footer-category-link">Horror</a></li>
+              <li><a href="#" data-query="sci-fi" class="footer-category-link">Sci-Fi</a></li>
+              <li><a href="#" data-query="drama" class="footer-category-link">Drama</a></li>
+            </ul>
+          </div>
+
+          <!-- API Credit -->
+          <div class="col-lg-4 col-md-4">
+            <h5 class="footer-heading">Powered By</h5>
+            <div class="api-credit-card">
+              <i class="bi bi-database-fill api-credit-icon"></i>
+              <div>
+                <div class="api-credit-name">OMDB API</div>
+                <div class="api-credit-desc">Open Movie Database — Free movie data API</div>
+                <a href="https://www.omdbapi.com/" target="_blank" rel="noopener" class="api-credit-link">
+                  Get your free key <i class="bi bi-arrow-up-right"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom Bar -->
+        <div class="footer-bottom mt-4 pt-4">
+          <div class="d-flex flex-wrap justify-content-between align-items-center">
+            <p class="footer-copy mb-0">
+              &copy; <span id="copyrightYear"></span> CineSearch. Built with
+              <i class="bi bi-heart-fill" style="color: #e94560;"></i> using HTML, Bootstrap &amp; Vanilla JS.
+            </p>
+            <p class="footer-copy mb-0">
+              Data provided by <a href="https://www.omdbapi.com/" target="_blank" rel="noopener">OMDB API</a>
+            </p>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Toast Notification -->
+    <div class="toast-container position-fixed bottom-0 end-0 p-3" style="z-index: 9999;">
+      <div id="toastNotification" class="toast custom-toast align-items-center" role="alert" aria-live="assertive" aria-atomic="true">
+        <div class="d-flex">
+          <div class="toast-body" id="toastBody">
+            <!-- Message injected by JS -->
+          </div>
+          <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bootstrap 5 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+    </script>
+
+    <!-- Config (API Key) — must load before script.js -->
+    <script src="config.js"></script>
+
+    <!-- App Logic -->
+    <script src="script.js"></script>
+  </body>
+</html>
